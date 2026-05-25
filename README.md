@@ -1,5 +1,7 @@
 # 🔐 密码地狱 — The Password Game 中文版
 
+> 👉 **[在线试玩](https://fittyyh-arch.github.io/the-password-game-cn/)**
+
 设一个满足所有规则的密码。如果你能的话。
 
 灵感来自 [The Password Game](https://neal.fun/password-game/)，这是一个中文本地化 + 每日挑战版本。
