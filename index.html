@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>密码地狱 - The Password Game 中文版</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 密码地狱</h1>
+            <p class="subtitle">设一个满足所有规则的密码，如果你能的话</p>
+            <div class="daily-badge">📅 每日挑战 · 今日第 <span id="day-number"></span> 期</div>
+        </header>
+
+        <div class="password-area">
+            <textarea id="password-input" placeholder="在这里输入你的密码..." autofocus></textarea>
+            <div class="password-info">
+                <span id="char-count">0 个字符</span>
+                <span id="progress">0/<span id="total-rules">0</span> 条规则</span>
+            </div>
+        </div>
+
+        <div id="rules-container"></div>
+
+        <div id="victory" class="victory hidden">
+            <h2>🎉 你是密码之神！</h2>
+            <p>你通过了今天所有 <span id="victory-count"></span> 条变态规则</p>
+            <button id="share-btn" onclick="shareResult()">📤 分享战绩</button>
+        </div>
+    </div>
+
+    <script type="module" src="game.js"></script>
+</body>
+</html>

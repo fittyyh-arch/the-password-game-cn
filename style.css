@@ -1,0 +1,215 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #1a1a2e;
+    color: #eee;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #f093fb, #f5576c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    color: #888;
+    font-size: 1rem;
+}
+
+.daily-badge {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 16px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: #aaa;
+}
+
+.password-area {
+    position: sticky;
+    top: 10px;
+    z-index: 100;
+    background: #16213e;
+    border: 2px solid #0f3460;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+#password-input {
+    width: 100%;
+    min-height: 80px;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 1.1rem;
+    font-family: "JetBrains Mono", "Fira Code", monospace;
+    resize: vertical;
+    outline: none;
+    line-height: 1.6;
+    word-break: break-all;
+}
+
+#password-input::placeholder {
+    color: #555;
+}
+
+.password-info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+#rules-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rule {
+    background: #16213e;
+    border: 1px solid #0f3460;
+    border-radius: 10px;
+    padding: 16px;
+    transition: all 0.3s ease;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.rule.passed {
+    border-color: #2ecc71;
+    background: rgba(46, 204, 113, 0.08);
+}
+
+.rule.failed {
+    border-color: #e74c3c;
+    background: rgba(231, 76, 60, 0.05);
+}
+
+.rule.locked {
+    opacity: 0.4;
+    filter: blur(2px);
+    pointer-events: none;
+}
+
+.rule-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.rule-number {
+    font-size: 0.75rem;
+    font-weight: bold;
+    background: rgba(255,255,255,0.1);
+    padding: 3px 8px;
+    border-radius: 4px;
+    color: #888;
+}
+
+.rule-status {
+    font-size: 1.1rem;
+}
+
+.rule-text {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #ccc;
+}
+
+.rule.passed .rule-text {
+    color: #2ecc71;
+}
+
+.rule.failed .rule-text {
+    color: #e8e8e8;
+}
+
+.victory {
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(135deg, rgba(46,204,113,0.1), rgba(52,152,219,0.1));
+    border: 2px solid #2ecc71;
+    border-radius: 16px;
+    margin-top: 30px;
+    animation: victoryPulse 2s ease infinite;
+}
+
+@keyframes victoryPulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(46,204,113,0.2); }
+    50% { box-shadow: 0 0 40px rgba(46,204,113,0.4); }
+}
+
+.victory h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.victory p {
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+#share-btn {
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+#share-btn:hover {
+    transform: scale(1.05);
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+    .password-area {
+        position: static;
+    }
+}
